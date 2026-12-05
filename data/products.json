@@ -1,0 +1,5 @@
+{
+  "pcdock3": {"image":"assets/pcdock-white-product.webp","alt":{"zh":"PCDOCK 白色产品实拍参考图，具体型号归属待核对","en":"Actual white PCDOCK product reference photo; exact model attribution pending"}},
+  "pcdock4": {"image":"assets/pcdock4-scene-concept.svg","alt":{"zh":"PCDOCK 4 桌面光影概念图，不作为最终产品实拍","en":"PCDOCK 4 desk-lighting concept image, not a final product photograph"}},
+  "pcdock5": {"image":"assets/pcdock5-structure-concept.svg","alt":{"zh":"PCDOCK 5 结构概念示意图，不是最终产品渲染","en":"PCDOCK 5 structural concept illustration, not a final product render"}}
+}
