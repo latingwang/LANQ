@@ -18,3 +18,5 @@
 - Archived source: PCDOCK_显示器背光灯带_使用说明书.docx: three rigid bars, top/left/right, transparent clips, USB-A or designated compatible riser port. Port names may differ by version: no blanket interchangeability claim.
 - 2026-12-06: https://pcdock.taobao.com/ and https://lanq.com/ could not be retrieved directly. Third-party index https://tao.hooos.com/search?w=PCdock lists PCDOCK glass mats, backlight and panel/constellation products; this is discovery evidence only. No scraped price, stock, package count or unofficial marketplace URL is published.
 - Product guides are bilingual; images remain archived appearance/structure/concept references. Final retail SKU attribution and current price remain publication gates.
+
+- GlowMat unlit image restored from archived 纯白磨砂玻璃桌垫.png using a 640 × 640 WebP conversion; byte identity checked against the local conversion (SHA-256 d8f200ab22d8d883f76b940faa9dbf71ed5a6fd72bbd2a64ad78b62a1eb0419c). Reference artwork; final retail SKU photography not confirmed.
