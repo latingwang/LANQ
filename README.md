@@ -17,13 +17,13 @@ Open http://localhost:4173.
 - Responsive multi-page site: Home, Products, Product detail (PCDOCK 3/4/5), Scenes, Companion, Support and Business.
 - Chinese / English language switch with persisted preference.
 - Existing PCDOCK logo and selected existing product/software imagery.
-- Taobao and JD platform search links (not represented as verified official flagship stores).
+- Direct link to the owner-confirmed PCDOCK Taobao official store (https://pcdock.taobao.com); JD.com remains a platform search link until its official store URL is supplied. LANQ brand website: https://lanq.com/.
 - Node.js inquiry endpoint with input validation, consent requirement, honeypot, payload limit, in-memory rate limit and local JSONL persistence.
 - GitHub Actions smoke/API tests.
 
 ## Important production limitations
 - The inquiry endpoint stores leads outside the public website directory on the local server disk only. It does not send email or connect to a CRM. A durable production database, email/CRM integration, retention policy and privacy/legal review are required before public launch.
-- Marketplace links are generic platform search pages. Replace with exact verified PCDOCK store/product URLs when supplied by the owner.
+- The Taobao destination and LANQ brand website were supplied and confirmed by the owner. JD.com remains a search link until the owner supplies its official store URL.
 - The white product photo is an actual PCDOCK product photo but its exact model/SKU attribution is not confirmed; the site labels it accordingly.
 - Scene artwork is a concept image. The Companion screenshot is a development screenshot. Neither is used as proof of final retail features or compatibility.
 - PCDOCK 4 content is labelled as a design baseline and must be checked against final retail SKU documentation. PCDOCK 5 is labelled as a structure concept, not an available retail product.
