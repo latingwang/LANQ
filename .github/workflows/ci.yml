@@ -18,3 +18,12 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+      - name: Package static website preview
+        run: zip -r pcDock-website-preview.zip index.html README.md package.json tests .github
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCDOCK-website-preview
+          path: pcDock-website-preview.zip
+          if-no-files-found: error
+          retention-days: 14
