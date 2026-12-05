@@ -1,5 +1,52 @@
 {
-  "pcdock3": {"image":"assets/pcdock-white-product.webp","alt":{"zh":"PCDOCK 白色产品实拍参考图，具体型号归属待核对","en":"Actual white PCDOCK product reference photo; exact model attribution pending"}},
-  "pcdock4": {"image":"assets/pcdock4-scene-concept.svg","alt":{"zh":"PCDOCK 4 桌面光影概念图，不作为最终产品实拍","en":"PCDOCK 4 desk-lighting concept image, not a final product photograph"}},
-  "pcdock5": {"image":"assets/pcdock5-structure-concept.svg","alt":{"zh":"PCDOCK 5 结构概念示意图，不是最终产品渲染","en":"PCDOCK 5 structural concept illustration, not a final product render"}}
+  "pcdock3": {
+    "image": "assets/pcdock-white-product.webp",
+    "alt": {
+      "zh": "PCDOCK 白色产品实拍参考图，具体型号归属待核对",
+      "en": "Actual white PCDOCK product reference photo; exact model attribution pending"
+    }
+  },
+  "pcdock4": {
+    "image": "assets/pcdock4-scene-concept.svg",
+    "alt": {
+      "zh": "PCDOCK 4 桌面光影概念图，不作为最终产品实拍",
+      "en": "PCDOCK 4 desk-lighting concept image, not a final product photograph"
+    }
+  },
+  "pcdock5": {
+    "image": "assets/pcdock5-structure-concept.svg",
+    "alt": {
+      "zh": "PCDOCK 5 结构概念示意图，不是最终产品渲染",
+      "en": "PCDOCK 5 structural concept illustration, not a final product render"
+    }
+  },
+  "glowmat": {
+    "image": "assets/glowmat-product.webp",
+    "card_image": "assets/glowmat-lit.webp",
+    "alt": {
+      "zh": "PCDOCK磨砂玻璃整面发光桌垫外观参考图",
+      "en": "Appearance reference for the frosted-glass full-surface illuminated desk mat"
+    }
+  },
+  "panels": {
+    "image": "assets/panels-product.webp",
+    "alt": {
+      "zh": "PCDOCK奇光板截角三角模块结构与连接参考图",
+      "en": "Structure and connection reference for PCDOCK clipped-corner triangle light panels"
+    }
+  },
+  "constellation": {
+    "image": "assets/constellation-product.webp",
+    "alt": {
+      "zh": "PCDOCK星座灯线性灯条与六角连接器拼接示意图",
+      "en": "PCDOCK Constellation linear bars and hexagonal connector layout reference"
+    }
+  },
+  "backlight": {
+    "image": "assets/backlight-product.webp",
+    "alt": {
+      "zh": "PCDOCK三边显示器背光硬质灯条外观参考图",
+      "en": "Appearance reference for PCDOCK three-sided rigid monitor backlight bars"
+    }
+  }
 }
