@@ -5,6 +5,7 @@ import path from 'node:path';
 const root=path.resolve(new URL('..',import.meta.url).pathname);
 test('four lighting ecosystem products have independent cards and detail routes',async()=>{
  const products=await readFile(path.join(root,'products.html'),'utf8');
+ assert.match(products,/position:absolute;right:10px;bottom:8px/);
  const brand=await readFile(path.join(root,'brand.html'),'utf8');
  const home=await readFile(path.join(root,'index.html'),'utf8');
  const data=JSON.parse(await readFile(path.join(root,'data/products.json'),'utf8'));
