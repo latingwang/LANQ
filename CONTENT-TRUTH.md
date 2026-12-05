@@ -12,3 +12,15 @@
 | Taobao / JD links | Generic platform search URLs only | Replace with verified official store/product URLs |
 | Business enquiry | Local server JSONL persistence only | Add production DB, access control, email/CRM, retention and privacy review |
 | Video | No video included until an approved original video is supplied | Add verified video file and playback/accessibility tests |
+
+## Brand & Product Hub page (2026-12-05)
+
+- New bilingual public route: `brand.html`; linked from desktop navigation, mobile navigation and footers.
+- PCDOCK 3 values are a summary of existing product records. The exact retail SKU, dimensions, port allocation, load rating and box contents still require the corresponding approved specification sheet.
+- PCDOCK 4 is presented as a design baseline only. Do not treat its planned dimensions or feature list as a final retail SKU promise.
+- PCDOCK 5 is presented as a structure concept only, not as released, mass-produced or purchasable.
+- The white PCDOCK photograph is real product reference imagery; exact model/SKU attribution remains pending.
+- GlowMat, monitor backlight, modular panels and constellation lights are described as ecosystem categories and pairing directions. Availability, bundles and compatibility must be verified by exact SKU and connection method. SignalRGB is not presented as universal compatibility.
+- Companion imagery is a development screenshot. The page describes product experience direction and does not claim all functions are released or supported on every PC.
+- Scene images are labelled as concept art, not product photography or proof of features.
+- PCDOCK Taobao official store URL is owner-confirmed: https://pcdock.taobao.com. The page does not publish unverified prices, inventory, discounts, sales counts or customer reviews. JD remains a platform search fallback until the official store URL is supplied.

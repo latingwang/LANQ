@@ -14,7 +14,7 @@ npm start
 Open http://localhost:4173.
 
 ## Included
-- Responsive multi-page site: Home, Products, Product detail (PCDOCK 3/4/5), Scenes, Companion, Support and Business.
+- Responsive bilingual site: Home, Brand & Product Hub, Products, Product detail (PCDOCK 3/4/5), Scenes, Companion, Support and Business.
 - Chinese / English language switch with persisted preference.
 - Existing PCDOCK logo and selected existing product/software imagery.
 - Direct link to the owner-confirmed PCDOCK Taobao official store (https://pcdock.taobao.com); JD.com remains a platform search link until its official store URL is supplied. LANQ brand website: https://lanq.com/.
