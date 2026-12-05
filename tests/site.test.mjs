@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import path from 'node:path';
+const root=path.resolve(new URL('..',import.meta.url).pathname);
+const pages=['index.html','products.html','product.html','companion.html','scenes.html','support.html','business.html'];
+test('all public pages exist and include responsive navigation and language controls',async()=>{for(const page of pages){const html=await readFile(path.join(root,page),'utf8');assert.match(html,/<html lang="zh-CN">/,page);assert.match(html,/data-lang="zh"/,page);assert.match(html,/data-lang="en"/,page);assert.match(html,/class="menu-toggle"/,page);assert.match(html,/id="mobile-nav"/,page)}});
+test('all local asset references resolve',async()=>{for(const page of pages){const html=await readFile(path.join(root,page),'utf8');for(const m of html.matchAll(/(?:src|href)="(assets\/[^"#?]+)"/g))await access(path.join(root,m[1]))}});
+test('model-specific pages and marketplace search links are present',async()=>{const html=await readFile(path.join(root,'products.html'),'utf8');for(const id of ['pcdock3','pcdock4','pcdock5'])assert.match(html,new RegExp('model='+id));const home=await readFile(path.join(root,'index.html'),'utf8');assert.match(home,/https:\/\/s\.taobao\.com\/search\?q=PCDOCK/);assert.match(home,/https:\/\/search\.jd\.com\/Search\?keyword=PCDOCK/)});
+test('business enquiry form is real and has consent, validation and honeypot',async()=>{const html=await readFile(path.join(root,'business.html'),'utf8');assert.match(html,/<form id="business-form"/);assert.match(html,/type="email"/);assert.match(html,/name="consent" required/);assert.match(html,/name="website"/);assert.match(html,/maxlength="3000"/)});
+test('no broken in-page anchors on static pages',async()=>{for(const page of pages){const html=await readFile(path.join(root,page),'utf8');const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));for(const m of html.matchAll(/href="#([^"?]+)"/g))assert.ok(ids.has(m[1]),`${page}: missing #${m[1]}`)}});

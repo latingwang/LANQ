@@ -1,34 +1,35 @@
 # PCDOCK Official Website V1.0
 
-Responsive static website preview for PCDOCK.
+Bilingual Chinese/English brand website preview. Approved direction: Govee-inspired scene-led marketing + Apple-inspired product storytelling, white-dominant visual system, existing PCDOCK logo, independent brand site with Taobao and JD search entry points.
 
-## Design direction
-Govee-inspired scene-led presentation + Apple-inspired product storytelling and conversion, with a white-dominant visual system.
+## Run locally
 
-## Preview
-Open `index.html` directly in a browser. The current GitHub branch preview is static and does not require a build step.
+Requires Node.js 20 or later.
 
-## Sections
-- Brand homepage / hero
-- Product family
-- PCDOCK 3, 4 and 5 model information
-- Desk scenes
-- PCDOCK Companion concept
-- Connected ecosystem
-- Support
-- Business partnership information
+```bash
+npm test
+npm start
+```
 
-## Important limitations
-- This is a development preview, not a production release.
-- The hero desk illustration is a conceptual graphic, not a product photograph or dimensionally accurate render.
-- No checkout, payment, enquiry submission, CRM, or email delivery is implemented in this static preview.
-- PCDOCK 4 dimensions are described as design constraints, not final sales tolerances.
-- PCDOCK 5 is labelled as a structure concept; it is not represented as a released product.
-- Product claims and compatibility must be checked against approved model-specific specifications before publication.
+Open http://localhost:4173.
 
-## Next engineering steps
-1. Replace conceptual product artwork with approved product photography and detail imagery.
-2. Split the page into reusable components and product data.
-3. Integrate the Node lead API from the local H1 build, then connect an approved durable CRM/email provider before production.
-4. Run browser-based desktop/mobile visual tests and accessibility checks.
-5. Add optimized product video, image loading and production deployment configuration.
+## Included
+- Responsive multi-page site: Home, Products, Product detail (PCDOCK 3/4/5), Scenes, Companion, Support and Business.
+- Chinese / English language switch with persisted preference.
+- Existing PCDOCK logo and selected existing product/software imagery.
+- Taobao and JD platform search links (not represented as verified official flagship stores).
+- Node.js inquiry endpoint with input validation, consent requirement, honeypot, payload limit, in-memory rate limit and local JSONL persistence.
+- GitHub Actions smoke/API tests.
+
+## Important production limitations
+- The inquiry endpoint stores leads on the local server disk only. It does not send email or connect to a CRM. A durable production database, email/CRM integration, retention policy and privacy/legal review are required before public launch.
+- Marketplace links are generic platform search pages. Replace with exact verified PCDOCK store/product URLs when supplied by the owner.
+- The white product photo is an actual PCDOCK product photo but its exact model/SKU attribution is not confirmed; the site labels it accordingly.
+- Scene artwork is a concept image. The Companion screenshot is a development screenshot. Neither is used as proof of final retail features or compatibility.
+- PCDOCK 4 content is labelled as a design baseline and must be checked against final retail SKU documentation. PCDOCK 5 is labelled as a structure concept, not an available retail product.
+- No checkout, payment, account system, production deployment or public release is included.
+
+## Security notes
+- Do not commit `data/inquiries.jsonl` or `.env`.
+- The in-memory rate limit resets on server restart and is not a substitute for an edge/WAF rate limiter.
+- For production, add HTTPS, CSRF/origin controls as appropriate, persistent database controls, access control for lead records, deletion/retention workflows, monitoring and privacy review.
