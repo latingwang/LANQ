@@ -2,3 +2,4 @@ node_modules/
 data/inquiries.jsonl
 .env
 .DS_Store
+pcdock-website-private-data/

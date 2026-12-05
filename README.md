@@ -22,7 +22,7 @@ Open http://localhost:4173.
 - GitHub Actions smoke/API tests.
 
 ## Important production limitations
-- The inquiry endpoint stores leads on the local server disk only. It does not send email or connect to a CRM. A durable production database, email/CRM integration, retention policy and privacy/legal review are required before public launch.
+- The inquiry endpoint stores leads outside the public website directory on the local server disk only. It does not send email or connect to a CRM. A durable production database, email/CRM integration, retention policy and privacy/legal review are required before public launch.
 - Marketplace links are generic platform search pages. Replace with exact verified PCDOCK store/product URLs when supplied by the owner.
 - The white product photo is an actual PCDOCK product photo but its exact model/SKU attribution is not confirmed; the site labels it accordingly.
 - Scene artwork is a concept image. The Companion screenshot is a development screenshot. Neither is used as proof of final retail features or compatibility.
