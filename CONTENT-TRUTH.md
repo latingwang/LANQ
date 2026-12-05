@@ -9,7 +9,7 @@
 | PCDOCK 5 | Structure concept only; not marketed as released or purchasable | Owner approval of production status and final specification |
 | Lighting scene image | Concept image; no claim that pictured setup is the exact production unit | Replace with approved real product-in-scene photography for final marketing |
 | Companion screenshot | Development screenshot; no compatibility or release claim | Verify release build, current UI and supported OS |
-| Taobao / JD links | Generic platform search URLs only | Replace with verified official store/product URLs |
+| Taobao / JD links | Owner-confirmed PCDOCK Taobao official store URL; JD remains a platform search fallback | Verify live product pages and SKU-specific destinations before publishing price or stock claims |
 | Business enquiry | Local server JSONL persistence only | Add production DB, access control, email/CRM, retention and privacy review |
 | Video | No video included until an approved original video is supplied | Add verified video file and playback/accessibility tests |
 
