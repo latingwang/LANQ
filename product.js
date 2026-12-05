@@ -14,4 +14,47 @@ panels:{status:"Lighting ecosystem · modular wall panels",title:"PCDOCK modular
 constellation:{status:"Lighting ecosystem · modular linear lights",title:"PCDOCK Constellation lights",subtitle:"Segmented linear light bars and hexagonal connectors form extendable geometric wall-light patterns.",specs:[["Structure","Segmented straight light bars + hexagonal connectors"],["Lighting","Bars cast soft light toward the wall / background; connectors join and route the system"],["Connection direction","Follow the IN → OUT markings on each light bar"],["Data-cable position","Place the data-cable connector where routing and cable concealment work best"],["Controller","Compatible four-channel lighting controller; software and remote features depend on controller version"]],notice:"The W-shaped layout is one connection example only. Bar quantity, connector count, layout size and controller depend on the selected configuration. Follow the IN / OUT direction when connecting."},
 backlight:{status:"Lighting ecosystem · three-sided rigid monitor bars",title:"PCDOCK three-sided monitor backlight",subtitle:"Three rigid bars mount across the top, left and right rear edges of a monitor—not all four sides.",specs:[["Bar structure","Three rigid light bars"],["Placement","Top, left and right sides on the back of the monitor; no bottom bar"],["Mounting","Transparent clips and adhesive, according to the supplied kit"],["Power / connection","USB-A to PC; compatible editions may connect to the PCDOCK RGB Data port"],["Control","Remote / PCDOCK software / compatible lighting software, depending on controller"]],notice:"The monitor is not included. Bar lengths, cables, clips and controller version depend on the retail SKU. Screen sync and music effects require a compatible control configuration."}
 });
-async function renderProduct(){const model=new URLSearchParams(location.search).get('model')||'pcdock3';const data=await fetch('data/products.json').then(r=>r.json());const item=data[model];if(!item){document.getElementById('model-title').textContent='PCDOCK';document.getElementById('model-subtitle').textContent='Model not found';return}const render=(lang)=>{const t=productText[lang][model];document.title=`${t.title} | PCDOCK`;document.getElementById('crumb-model').textContent=t.title;document.getElementById('model-status').textContent=t.status;document.getElementById('model-title').textContent=t.title;document.getElementById('model-subtitle').textContent=t.subtitle;document.getElementById('model-notice').textContent=t.notice;document.getElementById('spec-heading').textContent=lang==='en'?'Specification summary':'规格摘要';document.getElementById('spec-body').innerHTML=t.specs.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('');document.getElementById('model-image').src=item.image;document.getElementById('model-image').alt=lang==='en'?item.alt.en:item.alt.zh};const lang=localStorage.getItem('pcdock-lang')||'zh';render(lang);document.addEventListener('pcdock:language',e=>render(e.detail.lang))}document.addEventListener('DOMContentLoaded',renderProduct);
+
+const $=id=>document.getElementById(id);
+const currentLanguage=()=>document.documentElement.lang==='en'?'en':'zh';
+const mediaNotes={zh:"产品外观／结构参考图，不等同于最终在售 SKU 实拍。",en:"Product appearance / structure reference; not a verified current retail SKU photo."};
+function node(tag,content,className){const el=document.createElement(tag);if(content)el.textContent=content;if(className)el.className=className;return el}
+function showError(lang,kind){const en=lang==='en';$('crumb-model').textContent='—';$('model-status').textContent=en?'Product information unavailable':'产品资料不可用';$('model-title').textContent='PCDOCK';$('model-subtitle').textContent='';$('spec-heading').textContent=en?'Specifications':'规格摘要';$('spec-body').replaceChildren();$('model-notice').textContent='';$('model-image').hidden=true;$('model-gallery').hidden=true;$('model-media-caption').textContent='';$('model-purchase').hidden=true;$('model-guide').hidden=true;$('model-purchase-note').textContent='';$('model-error').hidden=false;$('model-error').textContent=kind==='invalid'?(en?'Model not found. Return to Products to choose a model.':'未找到该型号，请返回产品列表重新选择。'):(en?'Unable to load product data. Refresh the page or return to Products.':'产品资料加载失败，请刷新页面或返回产品列表。')}
+function renderGuide(model,lang){
+ const section=$('model-guide');section.replaceChildren();
+ const g=Object.hasOwn(productGuides,model)?productGuides[model][lang]:null;
+ if(!g){section.hidden=true;return}
+ section.hidden=false;
+ section.append(node('div','PRODUCT EXPERIENCE','eyebrow'),node('h2',g.headline),node('p',g.lead,'lead'));
+ const grid=node('div','','detail-benefits');
+ for(const [title,desc] of g.benefits){const a=node('article');a.append(node('h3',title),node('p',desc));grid.append(a)}
+ section.append(grid);
+ const flow=node('section','','detail-setup');flow.append(node('h2',lang==='en'?'Setup in three steps':'三步了解安装与连接'));
+ const list=node('ol');g.steps.forEach(s=>list.append(node('li',s)));flow.append(list);
+ flow.append(node('p',lang==='en'?'Before ordering':'购买前请确认','eyebrow'),node('p',g.check));section.append(flow);
+ const faq=node('section','','detail-faq');faq.append(node('h2',lang==='en'?'Frequently asked questions':'常见问题'));
+ for(const [q,a] of g.faq){const d=node('details');d.append(node('summary',q),node('p',a));faq.append(d)}section.append(faq);
+ const related=node('div','','detail-related');related.append(node('h2',lang==='en'?'Complete your desk lighting':'搭配完整的桌面灯光生态'));const img=node('img');img.src='assets/lighting-ecosystem-scene.webp';img.alt=lang==='en'?'Archived desk lighting concept':'历史桌搭灯光场景参考';img.loading='lazy';related.append(img,node('p',lang==='en'?'Archived concept scene; accessories and compatibility vary by configuration.':'历史场景概念图；所示配件与兼容配置并非固定套餐。','small muted'));const link=node('a',lang==='en'?'Explore compatible lighting products':'浏览其他灯光产品','btn btn-outline');link.href='products.html#lighting-ecosystem';related.append(link);section.append(related)
+}
+async function renderProduct(){
+ const model=new URLSearchParams(location.search).get('model')||'pcdock3';
+ const rerenderError=kind=>{showError(currentLanguage(),kind);document.addEventListener('pcdock:language',()=>showError(currentLanguage(),kind))};
+ if(!Object.hasOwn(productText.zh,model)){rerenderError('invalid');return}
+ let data;try{const response=await fetch('data/products.json');if(!response.ok)throw Error('product data');data=await response.json();if(!Object.hasOwn(data,model))throw Error('unknown data')}catch{rerenderError('load');return}
+ const item=data[model];let selected=0;
+ const images=[item.image,...(item.card_image&&item.card_image!==item.image?[item.card_image]:[])];
+ function render(lang){
+  lang=lang==='en'?'en':'zh';const en=lang==='en';const t=productText[lang][model];
+  document.title=t.title+' | PCDOCK';$('crumb-model').textContent=t.title;$('model-status').textContent=t.status;$('model-title').textContent=t.title;$('model-subtitle').textContent=t.subtitle;$('model-notice').textContent=t.notice;$('model-error').hidden=true;
+  $('spec-heading').textContent=en?'Specification summary':'规格摘要';$('spec-body').replaceChildren();
+  for(const [k,v] of t.specs){const tr=node('tr');const th=node('th',k);th.scope='row';tr.append(th,node('td',v));$('spec-body').append(tr)}
+  const gallery=$('model-gallery');gallery.replaceChildren();
+  function select(i){selected=i;const img=$('model-image');img.src=images[i];img.alt=i===0?item.alt[lang]:(en?'Full-surface lighting scene reference':'整面发光场景参考');img.hidden=false;$('model-media-caption').textContent=i===0?mediaNotes[lang]:(en?'Archived lighting scene reference, not a retail SKU photograph.':'历史灯光场景参考，非最终销售 SKU 实拍。');for(const [j,b] of Array.from(gallery.children).entries())b.setAttribute('aria-pressed',String(j===i))}
+  for(const [i,src] of images.entries()){const b=node('button',i===0?(en?'Product reference':'产品外观'):(en?'Lit scene':'点亮效果'));b.type='button';b.onclick=()=>select(i);gallery.append(b)}gallery.hidden=images.length<2;select(selected);
+  $('model-purchase').hidden=model==='pcdock5';$('model-inquiry').href='business.html?product='+encodeURIComponent(model);$('model-inquiry').textContent=en?'Ask about configuration':'咨询产品配置';
+  $('model-purchase-note').textContent=model==='pcdock5'?(en?'Structure concept only; no purchase link is offered.':'结构方案展示，暂不提供购买入口。'):(en?'Store-level links only. Confirm exact product, SKU, current price and availability in the store.':'当前提供店铺入口，具体商品、型号、实时价格与库存请在店内核对。');
+  renderGuide(model,lang);
+ }
+ render(currentLanguage());document.addEventListener('pcdock:language',()=>render(currentLanguage()));
+}
+document.addEventListener('DOMContentLoaded',renderProduct);

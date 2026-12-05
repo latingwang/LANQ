@@ -33,3 +33,10 @@ Open http://localhost:4173.
 - Do not commit `data/inquiries.jsonl` or `.env`.
 - The in-memory rate limit resets on server restart and is not a substitute for an edge/WAF rate limiter.
 - For production, add HTTPS, CSRF/origin controls as appropriate, persistent database controls, access control for lead records, deletion/retention workflows, monitoring and privacy review.
+
+## Lighting product detail and validation
+- Four independent product routes now include benefits, installation steps, ordering checks and FAQs, with historical media labelled as references.
+- PCDOCK 5 and invalid model IDs do not show purchase actions. Store-level links do not imply SKU-level verification.
+- Product configuration links prefill the enquiry form only; no form is submitted without user action.
+- Static routes are allowlisted; documentation, tests and server files are not public.
+- Browser validation: CI runs a pinned Playwright Chromium test against the actual Node server; see the exact workflow run for status. Browser checks are not real hardware lighting or payment verification.

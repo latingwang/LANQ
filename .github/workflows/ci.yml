@@ -11,15 +11,29 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm test
+      - name: Install pinned browser test driver
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.51.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser regression
+        run: node tests/browser.mjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCDOCK-browser-evidence
+          path: browser-evidence/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Package website preview
-        run: zip -r PCDOCK-website-bilingual-preview.zip index.html brand.html brand.css products.html product.html companion.html scenes.html support.html business.html styles.css site.js product.js business.js server.js data/products.json assets README.md CONTENT-TRUTH.md package.json tests
+        run: zip -r PCDOCK-website-bilingual-preview.zip index.html brand.html brand.css brand.js products.html product.html companion.html scenes.html support.html business.html styles.css site.js product.js product-guide.js business.js server.js data/products.json assets README.md CONTENT-TRUTH.md LIGHTING-PRODUCTS-TRUTH.md package.json tests
       - uses: actions/upload-artifact@v4
         with:
           name: PCDOCK-website-bilingual-preview
